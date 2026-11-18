@@ -1,0 +1,342 @@
+---
+title: "Chapter: The tidyverse"
+author: "Mardan Mirzaguliyev"
+format: html
+editor: visual
+date: 2026/11/13
+---
+
+# Exercises
+
+```{r}
+library(dplyr)
+library(dslabs)
+library(purrr) # Exercise 23
+```
+
+## 1
+
+```{r}
+glimpse(co2)
+```
+
+d\) `co2` is not tidy: to be tidy we would have to wrangle it to have three columns (year, month and value), then each co2 observation would have a row.
+
+## 2
+
+```{r}
+ChickWeight
+```
+
+```{r}
+class(ChickWeight)
+```
+
+b\) `ChickWeight` is tidy: each observation (a weight) is represented by one row. The chick from which this measurement came is one of the variables.
+
+## 3
+
+```{r}
+BOD
+```
+
+c\) `BOD` is tidy: each row is an observation with two values (time and demand)
+
+## 4
+
+a\)
+
+```{r}
+?BJsales
+```
+
+```{r}
+BJsales
+```
+
+b\)
+
+```{r}
+?EuStockMarkets
+```
+
+```{r}
+EuStockMarkets
+```
+
+c\)
+
+```{r}
+?DNase
+```
+
+```{r}
+DNase
+```
+
+d\)
+
+```{r}
+?Formaldehyde
+```
+
+```{r}
+Formaldehyde
+```
+
+e\)
+
+```{r}
+?Orange
+```
+
+```{r}
+Orange
+```
+
+f\)
+
+```{r}
+?UCBAdmissions
+```
+
+```{r}
+UCBAdmissions
+```
+
+Answer: c, d, e
+
+## 5
+
+```{r}
+murders <- mutate(murders, population_in_millions = population/10^6)
+murders
+```
+
+```{r}
+murders <- mutate(murders, rate = total/population*10^5)
+murders
+```
+
+## 6
+
+```{r}
+murders <- mutate(murders, rank = rank(-rate))
+murders
+```
+
+## 7
+
+```{r}
+select(murders, state, abb)
+```
+
+## 8
+
+```{r}
+filter(murders, state == "New York")
+```
+
+```{r}
+filter(murders, rank <= 5)
+```
+
+## 9
+
+```{r}
+no_florida <- filter(murders, state != "Florida")
+no_florida
+```
+
+```{r}
+no_south <- filter(murders, region != "South")
+nrow(no_south)
+```
+
+## 10
+
+```{r}
+filter(murders, state %in% c("New York", "Texas"))
+```
+
+```{r}
+murders_nw <- filter(murders, region %in% c("Northeast", "West"))
+nrow(murders_nw)
+```
+
+## 11
+
+```{r}
+filter(murders, population < 5000000 & region == "Northeast")
+```
+
+```{r}
+my_states <- select(filter(murders, region %in% c("Northeast", "West") & rate < 1), state, rate, rank)
+my_states
+```
+
+## 12
+
+```{r}
+murders <- mutate(murders, rate = total/population*100000, rank = rank(-rate))
+murders
+```
+
+```{r}
+my_states <- filter(murders, region %in% c("Northeast", "West") & rate < 1)
+select(my_states, state, rate, rank)
+```
+
+```{r}
+my_states <- murders |> 
+  mutate(rate = total/population*100000,
+         rank = rank(-rate)) |> 
+  filter(region %in% c("Northeast", "West") & rate < 1) |> 
+  select(state, rate, rank)
+my_states
+```
+
+## 13
+
+```{r}
+# United States National Center for Health Statistics (NCHS)
+library(NHANES)
+```
+
+```{r}
+mean(na_example)
+```
+
+```{r}
+sd(na_example)
+```
+
+```{r}
+mean(na_example, na.rm = TRUE)
+sd(na_example, na.rm = TRUE)
+```
+
+```{r}
+levels(NHANES$AgeDecade)
+```
+
+```{r}
+ref <- NHANES |> 
+  filter(Sex == "female" & AgeDecade == " 20-29") |> 
+  summarize(avg = mean(BPSysAve, na.rm = TRUE), 
+            standard_deviation = sd(BPSysAve, na.rm = TRUE))
+ref
+```
+
+## 14
+
+```{r}
+ref_avg <- NHANES |> 
+  filter(Sex == "female" & AgeDecade == " 20-29") |> 
+  summarize(avg = mean(BPSysAve, na.rm = TRUE), 
+            standard_deviation = sd(BPSysAve, na.rm = TRUE)) |> 
+  pull(avg)
+ref_avg
+```
+
+## 15
+
+```{r}
+ref_min_max <- NHANES |> 
+  filter(Sex == "female" & AgeDecade == " 20-29") |> 
+  summarize(min = min(BPSysAve, na.rm = TRUE), 
+            max = max(BPSysAve, na.rm = TRUE))
+ref_min_max
+```
+
+## 16
+
+```{r}
+NHANES |> 
+  filter(Sex == "female") |>
+  group_by(AgeDecade) |> 
+  summarize(avg = mean(BPSysAve, na.rm = TRUE), 
+            standard_deviation = sd(BPSysAve, na.rm = TRUE))
+```
+
+## 17
+
+```{r}
+NHANES |> 
+  filter(Sex == "male") |>
+  group_by(AgeDecade) |> 
+  summarize(avg = mean(BPSysAve, na.rm = TRUE), 
+            standard_deviation = sd(BPSysAve, na.rm = TRUE))
+```
+
+## 18
+
+```{r}
+males <- NHANES |> 
+  filter(Sex == "male" & AgeDecade == " 40-49")
+males
+```
+
+```{r}
+males |> 
+  group_by(Race1) |>
+  summarize(avg = mean(BPSysAve, na.rm = TRUE)) |> 
+  arrange(avg)
+```
+
+## 19
+
+```{r}
+murders
+```
+
+```{r}
+class(murders)
+```
+
+b\) `murders` is in tidy format and is stored in a data frame.
+
+## 20
+
+```{r}
+murders_tibble <- as_tibble(murders)
+class(murders_tibble)
+```
+
+## 21
+
+```{r}
+murders |> 
+  group_by(region)
+```
+
+## 22
+
+```{r}
+exp(mean(log(murders$population)))
+```
+
+```{r}
+murders |> 
+  pull(population) |> 
+  log() |> 
+  mean() |> 
+  exp()
+```
+
+## 23
+
+```{r}
+compute_s_n <- function(n) {
+  x <- 1:n
+  tibble(
+    n = n, 
+    s_n = sum(x),
+    s_n_2 = sum(x)
+  )
+}
+```
+
+```{r}
+map_df(1:100, compute_s_n)
+```
