@@ -1,0 +1,140 @@
+---
+title: "Chapter 5: data.table"
+author: "Mardan Mirzaguliyev"
+format: html
+editor: visual
+date: 2026/11/22
+---
+
+# Exercises
+
+```{r}
+library(data.table)
+library(dslabs)
+library(NHANES) # For exervises 8-12
+```
+
+## 1
+
+```{r}
+murders_dt <- as.data.table(murders)
+```
+
+```{r}
+murders_dt[, population_in_millions := population / 10^6]
+```
+
+```{r}
+murders_dt[, rate := total / population * 10^5]
+```
+
+```{r}
+murders_dt
+```
+
+## 2
+
+```{r}
+murders_dt[, rank := rank(-rate)]
+```
+
+```{r}
+murders_dt
+```
+
+## 3
+
+```{r}
+murders_dt[, .(state, population)]
+```
+
+```{r}
+murders_dt[, .(state, abb)]
+```
+
+## 4
+
+```{r}
+murders_dt[state == "New York"]
+```
+
+```{r}
+murders_dt[rank <= 5]
+```
+
+## 5
+
+```{r}
+no_florida <- murders_dt[state != "Florida"]
+no_florida
+```
+
+```{r}
+no_south <- murders_dt[region != "South"]
+nrow(no_south)
+```
+
+## 6
+
+```{r}
+murders_dt[state %in% c("New York", "Texas")]
+```
+
+```{r}
+murders_nw <- murders_dt[region %in% c("Northeast", "West")]
+nrow(murders_nw)
+```
+
+## 7
+
+```{r}
+murders_dt[population < 5000000 & region == "Northeast"]
+```
+
+```{r}
+my_states <- murders_dt[region %in% c("Northeast", "West") & rate < 1, .(state, rate, rank)]
+my_states
+```
+
+## 8
+
+```{r}
+nhanes_dt <- as.data.table(NHANES)
+```
+
+```{r}
+ref <- nhanes_dt[AgeDecade == " 20-29" & Gender == "female", .(avg = mean(BPSysAve, na.rm = TRUE),
+                                   sd = sd(BPSysAve, na.rm = TRUE))]
+ref
+```
+
+## 9
+
+```{r}
+ref <- nhanes_dt[AgeDecade == " 20-29" & Gender == "female",
+                 .(min = min(BPSysAve, na.rm = TRUE),
+                   max = max(BPSysAve, na.rm = TRUE))]
+ref
+```
+
+## 10
+
+```{r}
+nhanes_dt[Gender == "female",
+          .(avg = mean(BPSysAve, na.rm = TRUE),
+            sd = sd(BPSysAve, na.rm = TRUE)), by = AgeDecade]
+```
+
+## 11
+
+```{r}
+nhanes_dt[Gender == "male",
+          .(avg = mean(BPSysAve, na.rm = TRUE),
+            sd = sd(BPSysAve, na.rm = TRUE)), by = AgeDecade]
+```
+
+## 12
+
+```{r}
+nhanes_dt[Gender == "male" & AgeDecade == " 40-49"][order(BPSysAve)]
+```
