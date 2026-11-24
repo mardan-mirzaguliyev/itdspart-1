@@ -1,5 +1,5 @@
 ---
-title: "Chapter: The tidyverse"
+title: "Chapter 4: The tidyverse"
 author: "Mardan Mirzaguliyev"
 format: html
 editor: visual
