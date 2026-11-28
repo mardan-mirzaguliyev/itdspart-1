@@ -1,0 +1,103 @@
+---
+title: "Chapter 6: Importing data"
+author: "Mardan Mirzaguliyev"
+format: html
+editor: visual
+date: 2026/11/28
+---
+
+# Exercises
+
+```{r}
+library(readr)
+library(readxl)
+library(dslabs)
+```
+
+## 1
+
+```{r}
+path <- system.file("extdata", package = "dslabs")
+files <- list.files(path)
+files
+```
+
+### 2010_bigfive_regents.xls
+
+```{r}
+read_xls(paste0(path, "/2010_bigfive_regents.xls"))
+```
+
+### calificaciones.csv
+
+```{r}
+read_csv(paste0(path, "/calificaciones.csv"),
+         locale = locale(encoding = "ISO-8859-1"))
+```
+
+### carbon_emissions.csv
+
+```{r}
+read_csv(paste0(path, "/carbon_emissions.csv"))
+```
+
+### fertility-two-countries-example.csv
+
+```{r}
+read_csv(paste0(path, "/fertility-two-countries-example.csv"))
+```
+
+### HRlist2.txt
+
+```{r}
+read_csv(paste0(path, "/HRlist2.txt"))
+```
+
+### life-expectancy-and-fertility-two-countries-example.csv
+
+```{r}
+read_csv(paste0(path, "/life-expectancy-and-fertility-two-countries-example.csv"))
+```
+
+### murders.csv
+
+```{r}
+read_csv(paste0(path, "/murders.csv"))
+```
+
+### olive.csv
+
+```{r}
+read_csv(paste0(path, "/olive.csv"))
+```
+
+### RD-Mortality-Report_2015-18-180531.pdf
+
+```{r}
+read_csv(paste0(path, "/RD-Mortality-Report_2015-18-180531.pdf"))
+```
+
+### ssa-death-probability.csv
+
+```{r}
+read_csv(paste0(path, "/ssa-death-probability.csv"))
+```
+
+## 2
+
+```{r}
+dat <- read_csv(paste0(path, "/olive.csv"), skip = 1)
+dat
+```
+
+## 3
+
+```{r}
+names(dat)
+```
+
+```{r}
+readLines(paste0(path, "/olive.csv"), 1)
+```
+
+#### 4 - Ongoing exercise for 2 weeks
