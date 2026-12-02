@@ -1,0 +1,84 @@
+---
+title: "Chapter 7: Visualizing data distributions"
+author: "Mardan Mirzaguliyev"
+format: html
+editor: visual
+date: 2026/12/02
+---
+
+# Exercises
+
+```{r}
+library(dslabs)
+```
+
+## 1
+
+```{r}
+male <- heights$height[heights$sex == "Male"]
+female <- heights$height[heights$sex == "Female"]
+```
+
+```{r}
+length(male)
+```
+
+```{r}
+length(female)
+```
+
+## 2
+
+```{r}
+quantile(male, c(0.10, 0.30, 0.50, 0.70, 0.90))
+```
+
+```{r}
+male_percentiles <- quantile(
+  male,
+  c(0.10, 0.30, 0.50, 0.70, 0.90)
+  )
+
+female_percentiles <- quantile(
+  female,
+  c(0.10, 0.30, 0.50, 0.70, 0.90)
+  )
+```
+
+```{r}
+percentiles <- data.frame(
+  male_percentiles,
+  female_percentiles
+  )
+percentiles
+```
+
+## 3
+
+Asia
+
+## 4
+
+Africa
+
+## 5
+
+11 million
+
+## 6
+
+b\) 0.75
+
+## 7
+
+Americas
+
+## 8
+
+```{r}
+x <- heights$height[heights$sex == "Male"]
+```
+
+```{r}
+mean(x > 69 & x <= 72)
+```
